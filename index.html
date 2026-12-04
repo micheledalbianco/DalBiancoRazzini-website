@@ -1348,8 +1348,11 @@ footer .foot-brand .mk svg path{stroke:currentColor}
 .foot-brand .dbrz{--H:60px}
 
 /* nell'header invece vale il contrario: la navigazione sale al bianco del
-   marchio, cosi' la barra e' tutta sullo stesso valore */
-.mainnav a{color:#fff;opacity:1}
+   marchio, cosi' la barra e' tutta sullo stesso valore.
+   Serve il selettore lungo perche' piu' su c'e' .scrolled nav a{opacity:.82},
+   che e' piu' specifico di .mainnav a; qui non tocco .menu, che sta sul
+   pannello color carta e deve restare scuro. */
+header.site.scrolled .mainnav a{color:#fff;opacity:1}
 header.site .topinfo a,header.site .topinfo .ti-btn{color:#fff}
 header.site .topinfo svg{opacity:.9}
 .foot-brand .fx-line{display:block;font-family:var(--sans);font-size:.94rem;font-weight:300;
