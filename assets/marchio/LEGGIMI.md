@@ -66,6 +66,22 @@ insegne e incisione). Regular per i nomi, Medium per «STUDIO DENTISTICO»,
 spaziato fino alla larghezza esatta di «Dott. Dal Bianco».
 Nei file qui sopra è già in tracciati, quindi non serve possederlo.
 
+## Immagini per i social (`social/`)
+
+| File | Uso |
+|---|---|
+| `profilo-social-1024.png` | foto profilo: Facebook, Instagram, Google Business, LinkedIn |
+| `icona-app-512.png` | icona quadrata ad angoli arrotondati, per app e scorciatoie |
+| `copertina-link-1200x630.png` | anteprima quando si condivide un link al sito |
+
+La foto profilo è quadrata di proposito: i social la ritagliano in tondo da
+soli e il fondo è blu fino agli angoli, quindi non compaiono spigoli bianchi.
+Il simbolo è dimensionato per restare dentro il cerchio di sicurezza.
+
+La copertina **non è ancora collegata al sito**: perché WhatsApp, Facebook e
+Google la mostrino quando si condivide il link servono i tag Open Graph in
+`index.html`, che oggi non ci sono.
+
 ## Dove è usato nel sito
 
 Il marchio nel sito **non** usa questi file: è composto in CSS con lo stesso

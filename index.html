@@ -1342,8 +1342,16 @@ footer .foot-brand .mk svg path{stroke:currentColor}
 .brand,.foot-brand{display:inline-flex;align-items:center;color:#fff;text-decoration:none}
 .brand{margin-right:auto}
 .brand .dbrz{--H:52px}
-.foot-brand{display:block;margin-bottom:20px}
+/* nel footer il marchio non e' bianco pieno: prende lo stesso avorio al 78%
+   dei contatti e dei link, altrimenti e' l'unico elemento a #fff del blocco */
+.foot-brand{display:block;margin-bottom:20px;color:rgba(243,237,225,.78)}
 .foot-brand .dbrz{--H:60px}
+
+/* nell'header invece vale il contrario: la navigazione sale al bianco del
+   marchio, cosi' la barra e' tutta sullo stesso valore */
+.mainnav a{color:#fff;opacity:1}
+header.site .topinfo a,header.site .topinfo .ti-btn{color:#fff}
+header.site .topinfo svg{opacity:.9}
 .foot-brand .fx-line{display:block;font-family:var(--sans);font-size:.94rem;font-weight:300;
   color:rgba(243,237,225,.78);margin-top:18px;white-space:normal}
 @media(max-width:900px){.brand .dbrz{--H:48px}.foot-brand .dbrz{--H:52px}}
