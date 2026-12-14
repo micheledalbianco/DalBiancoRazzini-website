@@ -24,10 +24,38 @@ La mezzaluna è la differenza fra due cerchi (esterno r 1,6 M centrato a 6,2 M,
 interno r 2,0 M centrato a 5,0 M): si incontrano esattamente sulle corna, quindi
 il sorriso è largo 3,2 M e spesso 0,8 M al centro.
 
+Il simbolo è disegnato come **due tracciati separati**, uno per blocco: la fuga
+è lo spazio fra i due, non un foro ritagliato in un rettangolo pieno. Nella
+versione a foro il bordo del foro cadeva esattamente sul bordo esterno e in
+stampa ad alta risoluzione comparivano due righine grigie, sopra e sotto la
+fuga. Disgiunti, i due tracciati danno lo stesso riempimento sia con `evenodd`
+sia con `nonzero`. **Non ricomporli in un tracciato solo.**
+
+### Il blocco di testo
+
 Nel logo orizzontale: simbolo 0,6 H — stacco 0,3 H — blocco di testo 2,50 H,
 **larghezza totale 3,40 H**. Area di rispetto 0,3 H su ogni lato.
-Linee di base: «STUDIO DENTISTICO» a 0,10 H, «Dott. Dal Bianco» a 0,55 H,
-«Dott.ssa Razzini» a 1,00 H.
+
+Linee di base, dalla sommità del simbolo:
+
+| Riga | Linea di base | Corpo |
+|---|---|---|
+| STUDIO DENTISTICO | 0,13 H | maiuscola alta 0,13 H (corpo 0,194 H) |
+| Dott. Dal Bianco | 0,61 H | 0,368 H |
+| Dott.ssa Razzini | 1,00 H | 0,368 H |
+
+L'ultima linea di base è a 1,00 H: **marchio e nomi appoggiano sulla stessa
+riga**, il blocco è un rettangolo con il bordo destro a filo.
+
+**La regola della spaziatura.** «STUDIO DENTISTICO» non ha una spaziatura fissa:
+è spaziato fino a essere **largo esattamente quanto «Dott. Dal Bianco»**. Con la
+maiuscola a 0,13 H la spaziatura che ne risulta è **0,168 em**, cioè un
+maiuscoletto spaziato normale. Se si cambia l'altezza della riga va ricalcolata
+la spaziatura, non viceversa: è la larghezza a dover combaciare.
+
+> Nella prima versione del manuale la maiuscola era 0,10 H e la spaziatura
+> necessaria saliva a 0,41 em — stessa regola, risultato tirato. L'interlinea fra
+> i due nomi è passata da 0,45 a 0,39 H perché si leggano come un blocco solo.
 
 Il sorriso e la fuga sono **tagli**, non elementi bianchi sovrapposti: sotto
 passa il fondo. Per questo il marchio è identico in positivo, in negativo e a
@@ -37,17 +65,23 @@ un colore solo.
 
 | | |
 |---|---|
-| Blu | `#14293B` |
+| Blu | `#1E3D58` |
 | Bianco | `#FFFFFF` |
 | Carta avorio (quando serve un fondo caldo) | `#F5F0E5` |
 
-Due soli colori: blu e bianco. Niente ombre, niente sfumature, niente oro.
+**Un solo blu**, lo stesso sul sito e su tutti gli stampati. Niente ombre,
+niente sfumature, niente oro.
+
+Bianco su `#1E3D58` dà un contrasto di 11,3:1, molto oltre il minimo di
+accessibilità. Nel piede del sito i testi grigi sono bianco avorio a opacità
+ridotta: il minimo in uso è 5,6:1, sopra la soglia di 4,5:1. Se si abbassa
+ancora l'opacità si scende sotto.
 
 **Per la stampa offset**: la conversione in CMYK va fatta dallo stampatore sul
 suo profilo (ISO Coated v2 / Fogra39 per la patinata, PSO Uncoated per le carte
 naturali). Non convertire con la conversione automatica di Office o del browser:
 un blu così scuro diventa opaco. Se serve una tinta piatta, chiedere allo
-stampatore l'abbinamento Pantone più vicino partendo da `#14293B`.
+stampatore l'abbinamento Pantone più vicino partendo da `#1E3D58`.
 
 ## Misure minime
 
@@ -62,9 +96,16 @@ Sotto i 32 px usare `simbolo-piccolo`.
 ## Carattere
 
 **Newsreader** (Google Fonts, licenza SIL Open Font — libera anche per stampa,
-insegne e incisione). Regular per i nomi, Medium per «STUDIO DENTISTICO»,
-spaziato fino alla larghezza esatta di «Dott. Dal Bianco».
+insegne e incisione). Regular per i nomi, Medium per «STUDIO DENTISTICO».
 Nei file qui sopra è già in tracciati, quindi non serve possederlo.
+
+## Il logo FACExp
+
+Sulla carta intestata e sul ricettario compare il logo del Centro FACExp, in
+basso a sinistra, **monocromatico nel blu del marchio**: è una convenzione del
+sistema, non il logo originale a colori. Il tracciato vettoriale è ricavato dal
+file del sito e coincide con l'originale al 99,88 % dei pixel. Se FACExp
+fornisce un vettoriale ufficiale, va sostituito.
 
 ## Immagini per i social (`social/`)
 
@@ -89,3 +130,7 @@ font già incorporato in `index.html`, così resta nitido a ogni corpo. Le regol
 stanno nel blocco `<style id="logo-2026">` in fondo al file e derivano tutte da
 una sola variabile, `--H`. Per cambiare la dimensione del marchio basta cambiare
 quella. La geometria è stata verificata: coincide con questi SVG.
+
+Il blocco deve restare **in fondo al documento**: `index.html` contiene due
+`</head>` e il foglio di stile principale viene dopo il secondo, quindi solo da
+lì in fondo le regole del marchio vincono nella cascata.
