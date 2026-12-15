@@ -356,7 +356,10 @@
   --sage:#1E3D58; --sage-deep:#1E3D58; --hero:#1E3D58;
   --brass:#b1904e; --face:#b1904e; --gold-btn:#c8b083;
 }
-.hero{background:radial-gradient(130% 110% at 72% 18%,#26425c 0%,#1a3247 55%,#1E3D58 100%)!important}
+/* fondo di riserva dell'hero: si vede solo se la foto non carica. I due toni
+   sono ricavati da #1E3D58 (stessa tinta e saturazione, sola chiarezza diversa),
+   non scelti a mano, cosi' anche questo caso resta nel blu del marchio */
+.hero{background:radial-gradient(130% 110% at 72% 18%,#214361 0%,#193248 55%,#1E3D58 100%)!important}
 .hero-media{filter:brightness(.62) contrast(1.06) saturate(.95)!important}
 /* su telefono la finestra e' quasi 1:2: con la foto orizzontale cover ne
    mostrava una fetta centrale illeggibile. Qui usa un ritaglio verticale
@@ -1092,7 +1095,7 @@ header.site.scrolled .menu .msec{display:block}
 .shots-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
   padding:0 14px;pointer-events:none}
 .shots-nav button{pointer-events:auto;width:46px;height:46px;border-radius:50%;cursor:pointer;
-  border:1px solid rgba(244,239,230,.4);background:rgba(20,39,56,.5);color:#f4efe6;font-size:1.4rem;
+  border:1px solid rgba(244,239,230,.4);background:rgba(30,61,88,.5);color:#f4efe6;font-size:1.4rem;
   line-height:1;display:flex;align-items:center;justify-content:center;transition:.2s;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .shots-nav button:hover{background:var(--sage);border-color:var(--sage)}
