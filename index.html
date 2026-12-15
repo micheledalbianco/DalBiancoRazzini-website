@@ -429,11 +429,10 @@
     <div class="wrap">
       <h1>Ogni giorno,<br class="br1">ci prendiamo cura<br class="br2">del tuo <em>sorriso</em></h1>
       <div class="hero-actions">
-        <a class="hero-fx" href="https://www.facexp.it" target="_blank" rel="noopener"
-           aria-label="Centro Ortodontico FACExp di Cremona &#8212; apri facexp.it">
+        <div class="hero-fx">
           <span class="facelogo hero-fx-logo" aria-hidden="true"></span>
-          <span class="hero-fx-copy"><b>Centro Ortodontico FACExp di Cremona</b><span>Scopri di pi&ugrave; sul sito facexp.it &rsaquo;</span></span>
-        </a>
+          <span class="hero-fx-copy"><b>Centro Ortodontico FACExp di Cremona</b><a class="hero-fx-link" href="https://www.facexp.it" target="_blank" rel="noopener">Scopri di pi&ugrave; sul sito facexp.it &rsaquo;</a></span>
+        </div>
       <div class="cta-row">
         <a class="btn btn-solid" href="#prenota">Prenota una visita</a>
         <a class="btn btn-ghost solo-desk" href="#team"><span>Scopri il nostro team</span></a><a class="btn btn-ghost solo-mob" href="#dove"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Dove trovarci</span></a>
@@ -1195,22 +1194,26 @@ header.site.scrolled .menu .msec{display:block}
 .hero .hero-actions .cta-row{margin-top:34px}
 /* nessun riquadro: logo, filetto, testo. Si comporta come una riga di testo */
 .hero-fx{display:inline-flex;align-items:center;max-width:100%;
-  text-decoration:none;background:none;border:0;padding:0;margin:0;transition:.25s}
-.hero-fx:hover{background:none;transform:none}
-.hero-fx:focus-visible{outline:2px solid #e7cf9c;outline-offset:6px;border-radius:4px}
+  background:none;border:0;padding:0;margin:0}
 .hero-fx-logo{width:62px;flex:none;aspect-ratio:700/330;display:block;
-  filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(8,20,30,.75));opacity:.92;transition:.25s}
-.hero-fx:hover .hero-fx-logo{opacity:1}
+  filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(8,20,30,.75));opacity:.92}
+/* niente box-shadow qui: e' l'ombra della SCATOLA e disegnava un rettangolo
+   sfocato intorno al blocco, che si leggeva come un tasto. L'ombra deve seguire
+   le lettere, quindi sta solo sul testo (text-shadow, qui sotto) */
 .hero-fx-copy{display:flex;flex-direction:column;gap:4px;margin-left:18px;padding-left:18px;
-  border-left:1px solid rgba(244,239,230,.42);box-shadow:-1px 0 10px rgba(8,20,30,.5);text-align:left}
+  border-left:1px solid rgba(244,239,230,.5);text-align:left}
 /* senza riquadro il testo appoggia sulla foto: l'ombra fa da fondo locale */
-.hero-fx-copy b,.hero-fx-copy span{text-shadow:0 1px 3px rgba(8,20,30,.55),0 2px 18px rgba(8,20,30,.8)}
+.hero-fx-copy b,.hero-fx-copy a{text-shadow:0 1px 3px rgba(8,20,30,.55),0 2px 18px rgba(8,20,30,.8)}
 .hero-fx-copy b{font-family:var(--serif);font-size:1.22rem;font-weight:400;color:#f4efe6;
   line-height:1.25;letter-spacing:.005em;text-wrap:balance;transition:.25s}
-.hero-fx-copy span{font-family:var(--sans);font-size:.74rem;letter-spacing:.04em;
-  color:rgba(244,239,230,.82);transition:.25s}
-.hero-fx:hover .hero-fx-copy b{color:#fff}
-.hero-fx:hover .hero-fx-copy span{color:#f4efe6}
+.hero-fx-copy .hero-fx-link{font-family:var(--sans);font-size:.74rem;letter-spacing:.04em}
+/* unico elemento cliccabile: la riga che nomina il sito. Senza riquadro serve
+   un segno che si veda, quindi una sottolineatura tenue che si accende */
+.hero-fx-link{color:rgba(244,239,230,.82);text-decoration:underline;
+  text-decoration-color:rgba(244,239,230,.35);text-underline-offset:3px;
+  text-decoration-thickness:1px;transition:.2s}
+.hero-fx-link:hover{color:#fff;text-decoration-color:#e7cf9c}
+.hero-fx-link:focus-visible{outline:2px solid #e7cf9c;outline-offset:4px;border-radius:3px}
 @media(max-width:560px){
   .hero .hero-actions{width:100%}
   .hero .hero-actions .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
