@@ -105,16 +105,32 @@ def proporzioni(ver=None):
     return PROPORZIONI[ver or VER]
 
 
+LIMITE_SPAZIATURA = 0.05   # oltre questo si accetta la bandiera, non si forza
+
+
 def misure_blocco(H, ver=None):
-    """Numeri derivati del blocco di testo, per il CSS del sito e per il manuale."""
+    """Numeri derivati del blocco di testo, per il CSS del sito e per il manuale.
+
+    Tutte e tre le righe finiscono sulla stessa verticale. La larghezza di
+    riferimento e' quella naturale di «Dott. Dal Bianco», che non viene toccata;
+    le altre due ci arrivano spaziando le lettere. Per STUDIO DENTISTICO la
+    spaziatura e' consistente (0,17 em) ed e' voluta; per «Dott.ssa Razzini» e'
+    un ritocco ottico di 0,024 em, sotto la soglia percettiva.
+
+    Se un cambio di nomi portasse una spaziatura sopra LIMITE_SPAZIATURA la riga
+    si vedrebbe piu' chiara delle altre: in quel caso la si lascia a bandiera.
+    """
     p = proporzioni(ver)
     larg = p['larghezza'] * H
     f_nomi = larg / advance(N1, 400, 1.0)
     f_sd = p['sd_cap'] * H / CAP
-    nat = advance(SD, 500, f_sd)
-    tracking = (larg - nat) / (len(SD) - 1)
+    tracking = (larg - advance(SD, 500, f_sd)) / (len(SD) - 1)
+    tracking_n2 = (larg - advance(N2, 400, f_nomi)) / (len(N2) - 1)
+    if tracking_n2 / f_nomi > LIMITE_SPAZIATURA:
+        tracking_n2 = 0.0
     return dict(larghezza=larg, f_nomi=f_nomi, f_sd=f_sd, tracking=tracking,
-                tracking_em=tracking / f_sd, base_sd=p['sd_cap'] * H,
+                tracking_em=tracking / f_sd, tracking_n2=tracking_n2,
+                tracking_n2_em=tracking_n2 / f_nomi, base_sd=p['sd_cap'] * H,
                 base_n1=p['base_n1'] * H, base_n2=p['base_n2'] * H,
                 totale=(0.6 + p['stacco'] + p['larghezza']) * H, stacco=p['stacco'] * H)
 
@@ -124,7 +140,7 @@ def blocco_testo(H, x0, y0, ver=None):
     m = misure_blocco(H, ver)
     d = [text_path(SD, 500, m['f_sd'], x0, y0 + m['base_sd'], m['tracking'])[0],
          text_path(N1, 400, m['f_nomi'], x0, y0 + m['base_n1'])[0],
-         text_path(N2, 400, m['f_nomi'], x0, y0 + m['base_n2'])[0]]
+         text_path(N2, 400, m['f_nomi'], x0, y0 + m['base_n2'], m['tracking_n2'])[0]]
     return ''.join(d), m['larghezza']
 
 

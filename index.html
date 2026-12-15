@@ -429,15 +429,15 @@
     <div class="wrap">
       <h1>Ogni giorno,<br class="br1">ci prendiamo cura<br class="br2">del tuo <em>sorriso</em></h1>
       <div class="hero-actions">
-      <div class="cta-row">
-        <a class="btn btn-solid" href="#prenota">Prenota una visita</a>
-        <a class="btn btn-ghost solo-desk" href="#team"><span>Scopri il nostro team</span></a><a class="btn btn-ghost solo-mob" href="#dove"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Dove trovarci</span></a>
-      </div>
         <a class="hero-fx" href="https://www.facexp.it" target="_blank" rel="noopener"
            aria-label="Centro Ortodontico FACExp di Cremona &#8212; apri facexp.it">
           <span class="facelogo hero-fx-logo" aria-hidden="true"></span>
           <span class="hero-fx-copy"><b>Centro Ortodontico FACExp di Cremona</b><span>Scopri di pi&ugrave; sul sito facexp.it &rsaquo;</span></span>
         </a>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#prenota">Prenota una visita</a>
+        <a class="btn btn-ghost solo-desk" href="#team"><span>Scopri il nostro team</span></a><a class="btn btn-ghost solo-mob" href="#dove"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Dove trovarci</span></a>
+      </div>
       </div>
       </div>
   </section>
@@ -1188,37 +1188,37 @@ header.site.scrolled .menu .msec{display:block}
 .area .fx-chip .facelogo{width:92px;aspect-ratio:700/330;display:block;opacity:.9;transition:.25s}
 .area:hover .fx-chip .facelogo{opacity:1}
 
-/* ===== HERO: titolo, nessun sottotitolo, badge largo quanto i due tasti ===== */
-.hero .hero-actions{display:flex;flex-direction:column;align-items:stretch;
-  width:max-content;max-width:100%;margin-top:36px}
-.hero .hero-actions .cta-row{margin-top:0}
-/* width:0 + min-width:100% -> il badge non allarga la colonna, ma la riempie:
-   resta lungo esattamente quanto la riga dei due tasti */
-.hero-fx{width:0;min-width:100%;box-sizing:border-box;
-  display:flex;align-items:center;margin-top:14px;padding:13px 18px;border-radius:12px;
-  text-decoration:none;background:rgba(244,239,230,.07);border:1px solid rgba(244,239,230,.22);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:.25s}
-.hero-fx:hover{background:rgba(244,239,230,.13);border-color:rgba(231,207,156,.6);transform:translateY(-1px)}
-.hero-fx:focus-visible{outline:2px solid #e7cf9c;outline-offset:3px}
-.hero-fx-logo{width:64px;flex:none;aspect-ratio:700/330;display:block;
-  filter:brightness(0) invert(1);opacity:.92}
-.hero-fx-copy{display:flex;flex-direction:column;gap:3px;margin-left:17px;padding-left:17px;
-  border-left:1px solid rgba(244,239,230,.24);text-align:left}
-.hero-fx-copy b{font-family:var(--serif);font-size:.98rem;font-weight:500;color:#f4efe6;line-height:1.25;
-  text-wrap:balance}
-.hero-fx-copy span{font-family:var(--sans);font-size:.71rem;letter-spacing:.03em;color:rgba(244,239,230,.62)}
-.hero-fx:hover .hero-fx-copy span{color:rgba(244,239,230,.85)}
+/* ===== HERO: titolo, FACExp come sottotitolo, poi i tasti ===== */
+.hero .hero-actions{display:flex;flex-direction:column;align-items:flex-start;
+  width:max-content;max-width:100%;margin-top:30px}
+/* i tasti scendono: lo stacco sta qui, non sopra il sottotitolo */
+.hero .hero-actions .cta-row{margin-top:34px}
+/* nessun riquadro: logo, filetto, testo. Si comporta come una riga di testo */
+.hero-fx{display:inline-flex;align-items:center;max-width:100%;
+  text-decoration:none;background:none;border:0;padding:0;margin:0;transition:.25s}
+.hero-fx:hover{background:none;transform:none}
+.hero-fx:focus-visible{outline:2px solid #e7cf9c;outline-offset:6px;border-radius:4px}
+.hero-fx-logo{width:62px;flex:none;aspect-ratio:700/330;display:block;
+  filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(8,20,30,.75));opacity:.92;transition:.25s}
+.hero-fx:hover .hero-fx-logo{opacity:1}
+.hero-fx-copy{display:flex;flex-direction:column;gap:4px;margin-left:18px;padding-left:18px;
+  border-left:1px solid rgba(244,239,230,.42);box-shadow:-1px 0 10px rgba(8,20,30,.5);text-align:left}
+/* senza riquadro il testo appoggia sulla foto: l'ombra fa da fondo locale */
+.hero-fx-copy b,.hero-fx-copy span{text-shadow:0 1px 3px rgba(8,20,30,.55),0 2px 18px rgba(8,20,30,.8)}
+.hero-fx-copy b{font-family:var(--serif);font-size:1.22rem;font-weight:400;color:#f4efe6;
+  line-height:1.25;letter-spacing:.005em;text-wrap:balance;transition:.25s}
+.hero-fx-copy span{font-family:var(--sans);font-size:.74rem;letter-spacing:.04em;
+  color:rgba(244,239,230,.82);transition:.25s}
+.hero-fx:hover .hero-fx-copy b{color:#fff}
+.hero-fx:hover .hero-fx-copy span{color:#f4efe6}
 @media(max-width:560px){
   .hero .hero-actions{width:100%}
   .hero .hero-actions .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero .hero-actions .btn{justify-content:center}
-  .hero-fx{padding:13px 16px;justify-content:center}
-  .hero-fx-logo{width:58px}
+  .hero-fx-logo{width:54px}
   .hero-fx-copy{margin-left:15px;padding-left:15px}
-  .hero-fx-copy b{font-size:.9rem}
+  .hero-fx-copy b{font-size:1.05rem}
 }
-/* telefoni stretti: i due tasti non ci stanno affiancati, vanno uno sopra
-   l'altro cosi' restano a filo con il badge sotto */
 @media(max-width:480px){
   .hero .hero-actions .cta-row{grid-template-columns:1fr;gap:12px}
 }
@@ -1322,7 +1322,8 @@ footer .foot-brand .mk svg path{stroke:currentColor}
    MARCHIO 2026 - Studio Dentistico Dott. Dal Bianco e Dott.ssa Razzini
    Tutto si misura su --H, l'altezza del simbolo, come nel manuale:
    simbolo 0,6 H x 1,00 H - stacco 0,3 H - blocco di testo 2,50 H
-   linee di base: STUDIO DENTISTICO 0,13 H / primo nome 0,61 H / secondo 1,00 H
+   linee di base: STUDIO DENTISTICO 0,13 H / primo nome 0,61 H / secondo 1,00 H. Le tre righe finiscono a filo:
+     STUDIO DENTISTICO spaziato .168382em, Dott.ssa Razzini .023933em
    font-optical-sizing:none tiene fisse le proporzioni a ogni corpo.
    ========================================================================= */
 .dbrz{--H:52px;display:inline-flex;align-items:flex-start;gap:calc(var(--H)*.3);
@@ -1336,7 +1337,7 @@ footer .foot-brand .mk svg path{stroke:currentColor}
 .dbrz-sd{top:calc(var(--H)*-.012612);font-size:calc(var(--H)*.194030);
   font-weight:500;letter-spacing:.168382em;margin-right:-.168382em}
 .dbrz-n1{top:calc(var(--H)*.339202);font-size:calc(var(--H)*.368433);font-weight:400}
-.dbrz-n2{top:calc(var(--H)*.729202);font-size:calc(var(--H)*.368433);font-weight:400}
+.dbrz-n2{top:calc(var(--H)*.729202);font-size:calc(var(--H)*.368433);font-weight:400;letter-spacing:.023933em;margin-right:-.023933em}
 
 /* versione negativa: su fondo blu il marchio e' bianco, due soli colori */
 .brand,.foot-brand{display:inline-flex;align-items:center;color:#fff;text-decoration:none}

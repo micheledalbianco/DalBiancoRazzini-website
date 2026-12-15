@@ -47,15 +47,33 @@ Linee di base, dalla sommità del simbolo:
 L'ultima linea di base è a 1,00 H: **marchio e nomi appoggiano sulla stessa
 riga**, il blocco è un rettangolo con il bordo destro a filo.
 
-**La regola della spaziatura.** «STUDIO DENTISTICO» non ha una spaziatura fissa:
-è spaziato fino a essere **largo esattamente quanto «Dott. Dal Bianco»**. Con la
-maiuscola a 0,13 H la spaziatura che ne risulta è **0,168 em**, cioè un
-maiuscoletto spaziato normale. Se si cambia l'altezza della riga va ricalcolata
-la spaziatura, non viceversa: è la larghezza a dover combaciare.
+**La regola della spaziatura.** La larghezza di riferimento è quella naturale di
+«Dott. Dal Bianco», che non si tocca mai. Le altre due righe ci arrivano
+spaziando le lettere, così **tutte e tre finiscono sulla stessa verticale**:
+
+| Riga | Spaziatura | Perché |
+|---|---|---|
+| STUDIO DENTISTICO | **0,168 em** | consistente e voluta: è un maiuscoletto spaziato |
+| Dott. Dal Bianco | 0 | è lei a definire la misura |
+| Dott.ssa Razzini | **0,024 em** | ritocco ottico, sotto la soglia percettiva |
+
+Se si cambia l'altezza di una riga va ricalcolata la sua spaziatura, non
+viceversa: è la larghezza a dover combaciare.
+
+**Il limite.** «Dott.ssa Razzini» è naturalmente più corto del 5,3 %: distribuito
+sui 15 spazi fa 0,024 em, cioè 0,4 px su una riga da 16 px. Non si vede. Se un
+cambio di nomi portasse la spaziatura necessaria **sopra 0,05 em**, quella riga
+si vedrebbe più chiara delle altre e il rimedio sarebbe peggio del male: in quel
+caso **si lascia a bandiera**. Il generatore applica da sé questo limite.
 
 > Nella prima versione del manuale la maiuscola era 0,10 H e la spaziatura
 > necessaria saliva a 0,41 em — stessa regola, risultato tirato. L'interlinea fra
 > i due nomi è passata da 0,45 a 0,39 H perché si leggano come un blocco solo.
+
+Le tre larghezze coincidono al decimale. I bordi dell'inchiostro differiscono
+fino allo 0,26 % della larghezza totale, perché le righe finiscono con lettere
+diverse — una «O» tonda, una «o», una «i» — e ognuna ha il suo avvicinamento
+laterale. È normale e non va corretto.
 
 Il sorriso e la fuga sono **tagli**, non elementi bianchi sovrapposti: sotto
 passa il fondo. Per questo il marchio è identico in positivo, in negativo e a
