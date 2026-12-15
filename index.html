@@ -101,7 +101,7 @@
   .hero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,14,9,.88) 0%,rgba(20,14,9,.66) 46%,rgba(20,14,9,.42) 100%)}
   .hero .wrap{position:relative;z-index:2;padding-top:124px;padding-bottom:70px}
   .hero .eyebrow{color:#e7cf9c}
-  .hero h1{font-size:clamp(2.6rem,5vw,4.3rem);font-weight:600;line-height:1.08;margin:22px 0 0;max-width:18ch;color:#fff;text-transform:none;letter-spacing:.005em}
+  .hero h1{font-size:clamp(3rem,6vw,5.1rem);font-weight:600;line-height:1.08;margin:22px 0 0;max-width:18ch;color:#fff;text-transform:none;letter-spacing:.005em}
   .hero h1 em{font-style:italic;font-weight:400}
   .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);opacity:.9;margin-top:22px;max-width:46ch;font-weight:300}
   .hero .lead br.mbr{display:none}
@@ -117,7 +117,7 @@
     .site .cta{display:none}
     .brand .light b{font-size:1.18rem}
     .brand .light span{letter-spacing:.14em;font-size:.56rem}
-    .hero h1{font-size:clamp(2.2rem,8.5vw,2.9rem)}
+    .hero h1{font-size:clamp(2.35rem,11.5vw,3.1rem)}
     .hero .lead{font-size:1.02rem}
   }
 
@@ -427,7 +427,7 @@
     <div class="hero-media"></div>
     <div class="scrim"></div>
     <div class="wrap">
-      <h1>Ogni giorno,<br class="br1">ci prendiamo cura<br class="br2">del tuo <em>sorriso</em></h1>
+      <h1>Il tuo <em>sorriso</em><br class="br1">&egrave; in buone mani</h1>
       <div class="hero-actions">
         <div class="hero-fx">
           <span class="facelogo hero-fx-logo" aria-hidden="true"></span>
@@ -1216,7 +1216,10 @@ header.site.scrolled .menu .msec{display:block}
 .hero-fx-link:focus-visible{outline:2px solid #e7cf9c;outline-offset:4px;border-radius:3px}
 @media(max-width:560px){
   .hero .hero-actions{width:100%}
-  .hero .hero-actions .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* i tasti arrivano al bordo destro della colonna, cioe' dove arriva gia' il
+     blocco FACExp sopra: senza width il grid si stringe sul testo del tasto
+     piu' lungo e il margine destro resta appeso */
+  .hero .hero-actions .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .hero .hero-actions .btn{justify-content:center}
   .hero-fx-logo{width:54px}
   .hero-fx-copy{margin-left:15px;padding-left:15px}
@@ -1304,13 +1307,14 @@ footer .foot-brand .mk svg path{stroke:currentColor}
    schermata convivevano il peso piu' leggero e il piu' pesante della
    stessa famiglia. Il corpo sale del 6% per compensare la leggerezza. */
 .hero h1{font-weight:300}
-/* il +6% vale solo da tablet in su: da telefono il titolo e' gia' piccolo
-   e il corpo maggiorato manderebbe "ci prendiamo cura" a capo */
-@media(min-width:821px){.hero h1{font-size:clamp(2.6rem,5.1vw,4.55rem)}}
-/* ===== HERO: le tre righe del titolo sono volute, non casuali ===== */
-.hero h1 .br1,.hero h1 .br2{display:inline}
-/* sotto i 340px "ci prendiamo cura" non ci sta su una riga: lascio andare a capo da solo */
-@media(max-width:340px){.hero h1 .br1,.hero h1 .br2{display:none}}
+/* il titolo ora e' di due righe invece di tre: al corpo di prima l'hero
+   restava mezzo vuoto, quindi il corpo e' cresciuto su tutti gli scaglioni */
+@media(min-width:821px){.hero h1{font-size:clamp(3rem,6.1vw,5.4rem)}}
+/* ===== HERO: le due righe del titolo sono volute, non casuali =====
+   Lo stacco sta dopo "sorriso": e' li' che la frase respira, ed e' li' che
+   finisce il corsivo. Il br resta anche sui telefoni stretti perche' adesso
+   le due meta' sono corte e il corpo scende con la larghezza (11.5vw). */
+.hero h1 .br1{display:inline}
 /* ===== VALUTAZIONE GOOGLE: rimanda alle recensioni ===== */
 /* telefoni molto stretti (320px): i numeri non devono far scorrere la pagina */
 @media(max-width:400px){.stat{padding:6px 9px}}
