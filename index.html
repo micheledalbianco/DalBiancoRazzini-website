@@ -1306,10 +1306,11 @@ footer .foot-brand .mk svg path{stroke:currentColor}
   .philo p{max-width:70ch;text-wrap:initial}
 }
 /* ===== HERO: titolo nel peso del marchio =====
-   i nomi nel logo sono Newsreader 300, il titolo era 600: nella stessa
-   schermata convivevano il peso piu' leggero e il piu' pesante della
-   stessa famiglia. Il corpo sale del 6% per compensare la leggerezza. */
-.hero h1{font-weight:300}
+   i nomi nel lockup v3 sono Newsreader 400 (li disegna gen.py a quel peso):
+   il titolo porta lo stesso, cosi' nella stessa schermata non convivono due
+   pesi diversi della stessa famiglia. Era 300, troppo esile a 85px: le aste
+   si assottigliavano al punto da confondersi col corsivo di "sorriso". */
+.hero h1{font-weight:400}
 /* il titolo ora e' di due righe invece di tre: al corpo di prima l'hero
    restava mezzo vuoto, quindi il corpo e' cresciuto su tutti gli scaglioni */
 @media(min-width:821px){.hero h1{font-size:clamp(3rem,6.1vw,5.4rem)}}
