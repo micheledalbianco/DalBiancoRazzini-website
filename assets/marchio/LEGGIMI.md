@@ -99,6 +99,30 @@ Bianco su `#274F73` dà un contrasto di 8,6:1, ben oltre il minimo di
 accessibilità. Nel piede del sito i testi grigi sono bianco avorio a opacità
 ridotta: il minimo in uso è 5,6:1, sopra la soglia di 4,5:1.
 
+### Superficie e inchiostro non sono lo stesso valore
+
+Un tono abbastanza chiaro da fare un bel fondo è troppo chiaro per scriverci
+sopra in corpo piccolo. Sono due mestieri e vogliono due valori: stessa tinta,
+stessa saturazione, chiarezza diversa. Sul sito la scala è questa.
+
+| | superficie | inchiostro su fondo chiaro |
+|---|---|---|
+| Blu, tinta 208° sat 49 % | `#274F73` — L 30 % | `#1E3D58` — L 23 % |
+| Ottone, tinta 40° sat 39 % | `#B1904E` — L 50 % | `#776134` — L 34 % |
+
+La colonna di sinistra è quella del marchio: fondi, filetti, pallini, bordi, e
+l'oro chiaro `#E7CF9C` sopra il blu. La colonna di destra serve solo quando il
+colore diventa testo su carta o sabbia — sopralinee, ruoli dell'équipe,
+etichette — e quando una scritta blu finisce sopra il champagne dei pulsanti.
+
+I due valori di destra sono tarati su 4,5:1 contro il fondo più scuro in uso,
+la sabbia `#EBE2D2`. Non schiarirli: l'ottone `#B1904E` usato come testo su
+sabbia sta a 2,3:1, cioè metà del minimo.
+
+Il sito oggi non ha nessun testo sotto soglia: il punto più tirato è 4,61:1.
+Chi tocca i colori rifaccia il conto su **tutti** i testi, compresi quelli con
+`opacity` ridotta — l'opacità entra nel contrasto e si dimentica facilmente.
+
 **Non schiarire ancora il blu senza rifare i conti.** Il vincolo non è il
 bianco, che ha margine da vendere: sono i testi piccoli a opacità ridotta e
 l'oro `#E7CF9C` delle sopralinee, che mette un tetto a 35 % di chiarezza.

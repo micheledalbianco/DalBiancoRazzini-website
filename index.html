@@ -23,7 +23,7 @@
      la barra (94px) senza lasciare intravedere la sezione precedente, e
      porta titolo e prima fila di contenuti subito in vista */
   section{scroll-margin-top:40px}
-  .eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+  .eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--brass-ink)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);font-weight:600;
     font-size:.86rem;letter-spacing:.03em;padding:1em 1.9em;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.25s;white-space:nowrap}
   .btn-solid{background:var(--sage);color:#fbfaf6}
@@ -142,7 +142,7 @@
   .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
   .pillar{padding:34px 26px 0;border-left:1px solid var(--line)}
   .pillar:first-child{border-left:none;padding-left:0}
-  .pillar .n{font-family:var(--serif);font-size:.95rem;color:var(--brass)}
+  .pillar .n{font-family:var(--serif);font-size:.95rem;color:var(--brass-ink)}
   .pillar h3{font-size:1.28rem;margin:14px 0 10px}
   .pillar p{color:var(--taupe);font-size:.98rem;font-weight:300}
   @media(max-width:860px){.pillars{grid-template-columns:1fr 1fr;gap:34px 0}.pillar{border-left:none;padding:28px 0 0}.pillar:nth-child(odd){padding-left:0}.pillar:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}}
@@ -182,7 +182,11 @@
   .back p{color:var(--taupe);font-size:.95rem;font-weight:300}
   .back ul{list-style:none;padding:0;margin:15px 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .back li{font-family:var(--sans);font-size:.78rem;color:var(--taupe);background:var(--sand);border-radius:100px;padding:5px 12px}
-  .hint{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);opacity:.6}
+  /* niente opacity su questi due: a 10,6px la leva e' finita (anche a .95 si
+     resta sul filo dei 4,5:1) e in cambio non si guadagna nulla, perche' il
+     corpo piccolo, il maiuscoletto e la spaziatura larga li tengono gia'
+     subordinati. Erano a 2,4:1 e 2,9:1, i due testi meno leggibili del sito. */
+  .hint{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
   .front .hint{margin-top:2px}.back .hint{margin-top:auto;padding-top:14px}
   @media(prefers-reduced-motion:reduce){.area-in{transition:none}}
 
@@ -193,8 +197,8 @@
   .mem{height:430px;display:flex;flex-direction:column}
   .mem .ph{height:320px;flex:none;border-radius:16px;margin-bottom:16px}
   .mem h3{font-size:1.24rem}
-  .mem .role{font-family:var(--sans);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brass);margin-top:5px}
-  .bhint{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);opacity:.7;margin-top:10px}
+  .mem .role{font-family:var(--sans);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brass-ink);margin-top:5px}
+  .bhint{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-top:10px}
   .mem.doc{perspective:1300px;cursor:pointer}
   .mem.doc .memflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.05,.2,1)}
   .mem.doc.flip .memflip{transform:rotateY(180deg)}
@@ -352,9 +356,21 @@
 /* === PALETTE ELEGANTE (ufficiale): blu notte + champagne + oro === */
 :root{
   --paper:#f5f0e5; --surface:#fffdf8; --sand:#ebe2d2; --sand-2:#e2d7c3;
-  --ink:#274F73; --taupe:#6c6e78; --line:#e7ddcc;
+  --ink:#274F73; --taupe:#61636C; --line:#e7ddcc;
   --sage:#274F73; --sage-deep:#274F73; --hero:#274F73;
   --brass:#b1904e; --face:#b1904e; --gold-btn:#c8b083;
+  /* ===== i gradini scuri della stessa scala =====
+     Un tono abbastanza chiaro da fare un bel fondo e' troppo chiaro per
+     scriverci sopra a 11px: sono due mestieri diversi e vogliono due valori.
+     Questi non sono colori nuovi, sono gli stessi a chiarezza minore --
+     tinta e saturazione identiche al tono chiaro, cambia solo la L:
+       ottone  #b1904e  L 50%  ->  --brass-ink  #776134  L 34%
+       blu     #274F73  L 30%  ->  --ink-deep   #1E3D58  L 23%
+     Il tono chiaro resta per gli ornamenti (filetti, pallini, bordi) e per
+     l'oro su navy; questi due servono solo dove il colore e' inchiostro.
+     Prima di cambiarli rifare i conti: sono tarati su 4,5:1 contro il fondo
+     piu' scuro in uso, la sabbia #ebe2d2. */
+  --brass-ink:#776134; --ink-deep:#1E3D58;
 }
 /* fondo di riserva dell'hero: si vede solo se la foto non carica. I due toni
    sono ricavati da #274F73 (stessa tinta e saturazione, sola chiarezza diversa),
@@ -368,20 +384,26 @@
 .hero /* velo dell'hero: stessa scala di prima ma virata all'indaco, cosi' i blu
    della foto (vetri, insegne) non vengono spenti dal grigio caldo */
 .scrim{background:linear-gradient(90deg,rgba(13,32,70,.34) 0%,rgba(13,32,70,.42) 10%,rgba(14,34,74,.42) 60%,rgba(18,44,92,.18) 78%,rgba(26,59,122,.06) 100%)!important}
-/* pulsanti champagne, testo blu notte */
-.btn-solid{background:var(--gold-btn)!important;color:#274F73!important}
+/* pulsanti champagne: il testo usa il gradino scuro del blu, non quello
+   delle superfici. Sul champagne #c8b083 il blu chiaro stava a 4,1:1,
+   sotto soglia; lo scuro sta a 5,4:1 e a occhio e' lo stesso blu */
+.btn-solid{background:var(--gold-btn)!important;color:var(--ink-deep)!important}
 .btn-solid:hover{background:#d6c39c!important}
 .site .cta{background:var(--gold-btn)!important;border-color:var(--gold-btn)!important}
-.site .cta span{color:#274F73!important}
+.site .cta span{color:var(--ink-deep)!important}
 .site .cta:hover{background:#d6c39c!important;border-color:#d6c39c!important}
 .scrolled .cta{background:var(--gold-btn)!important;border-color:var(--gold-btn)!important}
-.scrolled .cta span{color:#274F73!important}
+.scrolled .cta span{color:var(--ink-deep)!important}
 /* FACExp: accenti oro nella sua sezione */
-#face .eyebrow{color:var(--brass)!important}
-#face .facexp-cta{border-color:var(--brass)!important;background:transparent!important}
-#face .facexp-cta span{color:var(--brass)!important}
-#face .facexp-cta:hover{background:var(--brass)!important;border-color:var(--brass)!important}
-#face .facexp-cta:hover span{color:#274F73!important}
+#face .eyebrow{color:var(--brass-ink)!important}
+#face .facexp-cta{border-color:var(--brass-ink)!important;background:transparent!important}
+#face .facexp-cta span{color:var(--brass-ink)!important}
+/* il passaggio del mouse scurisce invece di schiarire: prima riempiva di
+   ottone chiaro con la scritta blu sopra, e quel passaggio stava a 2,8:1 --
+   il punto meno leggibile dell'intera pagina, e si vedeva solo col mouse
+   fermo sul tasto, quindi non lo intercettava nessun controllo statico */
+#face .facexp-cta:hover{background:var(--brass-ink)!important;border-color:var(--brass-ink)!important}
+#face .facexp-cta:hover span{color:#fff!important}
 /* === LOGO PARCHEGGIATO: solo wordmark, niente simbolo (reversibile) === */
 .brand .mk,.foot-brand .mk{display:block!important}
 .philo .big{color:var(--taupe)!important}
@@ -876,7 +898,7 @@
 @media(max-width:620px){.ba{grid-template-columns:1fr;gap:14px}}
 .ph-slot{aspect-ratio:4/3;border:1px dashed var(--sand-2);border-radius:14px;background:var(--paper);
   display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.72rem;
-  letter-spacing:.12em;text-transform:uppercase;color:#a99a7e}
+  letter-spacing:.12em;text-transform:uppercase;color:#6F624A}
 @media(max-width:720px){
   .sheet{width:100%;max-height:92vh}
   .sheet-body{padding:4px 22px 42px}
@@ -897,7 +919,7 @@
 /* tasti dell'hero: meno "pillola", piu' editoriali */
 .hero .cta-row{gap:14px;margin-top:36px}
 .hero .btn{}
-.hero .btn-solid{background:var(--gold-btn)!important;color:#274F73!important;border-color:var(--gold-btn)}
+.hero .btn-solid{background:var(--gold-btn)!important;color:var(--ink-deep)!important;border-color:var(--gold-btn)}
 .hero .btn-solid:hover{background:#dcc9a4!important;border-color:#dcc9a4}
 .hero .btn-ghost{color:#f4efe6;border-color:rgba(244,239,230,.45);background:transparent}
 .hero .btn-ghost:hover{background:rgba(244,239,230,.1);border-color:#f4efe6;color:#f4efe6}
@@ -1050,7 +1072,7 @@ header.site.scrolled .menu .msec{display:block}
 .fb-face{width:104px;flex:none;aspect-ratio:700/330;display:block}
 .fb-copy{display:flex;flex-direction:column;gap:2px;text-align:left;
   margin-left:26px;padding-left:26px;border-left:1px solid var(--line)}
-.fb-kicker{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.fb-kicker{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-ink)}
 .fb-title{font-family:var(--serif);font-size:1.12rem;line-height:1.25;color:var(--ink)}
 .fb-go{font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--taupe);margin-top:5px;transition:.2s}
 .fb-badge:hover .fb-go{color:var(--sage)}
