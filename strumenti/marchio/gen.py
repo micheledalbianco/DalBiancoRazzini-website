@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.transform import Transform
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Newsreader-full.ttf')
-BLU, BIANCO, AVORIO, NERO = '#1E3D58', '#FFFFFF', '#F5F0E5', '#000000'
+BLU, BIANCO, AVORIO, NERO = '#274F73', '#FFFFFF', '#F5F0E5', '#000000'
 
 
 # ---------------------------------------------------------------- simbolo

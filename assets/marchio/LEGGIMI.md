@@ -83,23 +83,32 @@ un colore solo.
 
 | | |
 |---|---|
-| Blu | `#1E3D58` |
+| Blu | `#274F73` |
 | Bianco | `#FFFFFF` |
 | Carta avorio (quando serve un fondo caldo) | `#F5F0E5` |
 
 **Un solo blu**, lo stesso sul sito e su tutti gli stampati. Niente ombre,
 niente sfumature, niente oro.
 
-Bianco su `#1E3D58` dà un contrasto di 11,3:1, molto oltre il minimo di
+In HSL il blu è tinta 208°, saturazione 49 %, chiarezza 30 %. Se mai servisse
+un tono più chiaro o più scuro (fondi di riserva, gradienti), si ricava
+cambiando **solo la chiarezza** e tenendo fermi tinta e saturazione: è così
+che restano riconoscibili come lo stesso blu.
+
+Bianco su `#274F73` dà un contrasto di 8,6:1, ben oltre il minimo di
 accessibilità. Nel piede del sito i testi grigi sono bianco avorio a opacità
-ridotta: il minimo in uso è 5,6:1, sopra la soglia di 4,5:1. Se si abbassa
-ancora l'opacità si scende sotto.
+ridotta: il minimo in uso è 5,6:1, sopra la soglia di 4,5:1.
+
+**Non schiarire ancora il blu senza rifare i conti.** Il vincolo non è il
+bianco, che ha margine da vendere: sono i testi piccoli a opacità ridotta e
+l'oro `#E7CF9C` delle sopralinee, che mette un tetto a 35 % di chiarezza.
+Oltre quel punto bisognerebbe scurire l'oro, e quello cambierebbe il marchio.
 
 **Per la stampa offset**: la conversione in CMYK va fatta dallo stampatore sul
 suo profilo (ISO Coated v2 / Fogra39 per la patinata, PSO Uncoated per le carte
 naturali). Non convertire con la conversione automatica di Office o del browser:
 un blu così scuro diventa opaco. Se serve una tinta piatta, chiedere allo
-stampatore l'abbinamento Pantone più vicino partendo da `#1E3D58`.
+stampatore l'abbinamento Pantone più vicino partendo da `#274F73`.
 
 ## Misure minime
 
