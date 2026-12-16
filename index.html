@@ -14,7 +14,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--paper);color:var(--testo);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
   h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.005em}
   p{margin:0}a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -134,7 +134,7 @@
   .philo{text-align:center;max-width:900px;margin:0 auto}
   .philo .big{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.16;margin:18px 0 26px}
   .philo p{color:var(--taupe);font-size:1.16rem;font-weight:300;max-width:60ch;margin:0 auto;text-wrap:balance}
-  .philo .sign{margin-top:26px;font-family:'Firma',var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;color:var(--taupe);white-space:nowrap}
+  .philo .sign{margin-top:26px;font-family:'Firma',var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;color:var(--testo);white-space:nowrap}
   .philo .sign small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin-top:8px;white-space:normal}
   @media(max-width:560px){.philo .sign{white-space:normal;font-size:1.7rem;line-height:1.25}}
 
@@ -159,7 +159,7 @@
   .facexp-points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
   .facexp-points li{padding-left:26px;position:relative;color:var(--taupe);font-weight:300}
   .facexp-points li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--sage);border-radius:50%}
-  .facexp-points b{color:var(--ink);font-weight:600}
+  .facexp-points b{color:var(--testo);font-weight:600}
   .facexp-cta{margin-top:30px}
 
   /* AREE - flip */
@@ -231,7 +231,7 @@
   .sand .rev{background:var(--paper)}
   .rev p{font-family:var(--serif);font-size:1.14rem;line-height:1.5;font-weight:500}
   .rev .who{font-family:var(--sans);font-size:.82rem;color:var(--taupe);margin-top:auto}
-  .rev .who b{display:block;color:var(--ink);font-size:.9rem}
+  .rev .who b{display:block;color:var(--testo);font-size:.9rem}
   .rev-note{font-family:var(--sans);font-size:.78rem;color:var(--taupe);text-align:center;margin-top:22px;font-weight:300}
 
   /* FAQ */
@@ -265,10 +265,10 @@
   .lead-sec .callus{margin-top:28px;font-weight:300;color:rgba(243,237,225,.82)}
   .lead-sec .callus a{color:#e7cf9c;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(231,207,156,.4)}
   .lead-sec .callus a:hover{border-color:#e7cf9c}
-  form{background:var(--surface);color:var(--ink);border-radius:22px;padding:34px}
+  form{background:var(--surface);color:var(--testo);border-radius:22px;padding:34px}
   .field{margin-bottom:16px}
   .field label{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.02em;font-weight:600;margin-bottom:7px}
-  .field input,.field select,.field textarea{width:100%;padding:.85em .95em;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:.97rem}
+  .field input,.field select,.field textarea{width:100%;padding:.85em .95em;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--testo);font:inherit;font-size:.97rem}
   .field textarea{min-height:80px;resize:vertical}
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px color-mix(in srgb,var(--sage) 18%,transparent)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:460px){.two{grid-template-columns:1fr}}
@@ -371,7 +371,22 @@
      Prima di cambiarli rifare i conti: sono tarati su 4,5:1 contro il fondo
      piu' scuro in uso, la sabbia #ebe2d2. */
   --brass-ink:#776134; --ink-deep:#1E3D58;
+  /* ===== il colore del testo corrente =====
+     Nero caldo, non nero puro: sulla carta avorio il #000 fa un buco, questo
+     e' lo stesso nero che il sito aveva in origine. Lo porta il body, quindi
+     per eredita' lo prende tutto il testo sui fondi chiari -- titoli, nomi,
+     paragrafi, schede. Il blu su fondo chiaro resta solo dove e' link o
+     marchio, cosi' dentro una sezione il colore distingue cosa si puo'
+     toccare da cosa si legge e basta. Sui fondi blu non cambia niente: quei
+     testi hanno gia' il loro colore scritto a mano. */
+  --testo:#2B2620;
 }
+/* Telefono e mail in "dove siamo" sono gli unici link della pagina senza una
+   classe: ereditavano il colore del testo e, finche' anche il testo era blu,
+   la cosa non si notava. Col testo nero restavano gli unici due link senza
+   alcun segnale, in mezzo a righe identiche che link non sono. Stesso
+   trattamento di .maplink, che sta tre righe sopra di loro. */
+#dove a[href^="tel:"],#dove a[href^="mailto:"]{color:var(--sage-deep);border-bottom:1px solid var(--sage)}
 /* fondo di riserva dell'hero: si vede solo se la foto non carica. I due toni
    sono ricavati da #274F73 (stessa tinta e saturazione, sola chiarezza diversa),
    non scelti a mano, cosi' anche questo caso resta nel blu del marchio */
@@ -406,12 +421,12 @@
 #face .facexp-cta:hover span{color:#fff!important}
 /* === LOGO PARCHEGGIATO: solo wordmark, niente simbolo (reversibile) === */
 .brand .mk,.foot-brand .mk{display:block!important}
-.philo .big{color:var(--taupe)!important}
+.philo .big{color:var(--testo)!important}
 </style>
 
 <style id="facexp-note-fix">
 .facexp-note{margin:30px 0 0;padding-top:24px;border-top:1px solid var(--line);max-width:56ch;font-size:1rem;font-weight:300;line-height:1.66;color:var(--taupe)}
-.facexp-note strong{color:var(--ink);font-weight:600}
+.facexp-note strong{color:var(--testo);font-weight:600}
 .facexp-cta{margin-top:26px!important}
 </style>
 
@@ -871,22 +886,22 @@
 .sheet-close:hover{background:var(--sage);color:#fff;border-color:var(--sage)}
 .sheet-close:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 .sheet-body{overflow:auto;padding:4px 56px 56px;-webkit-overflow-scrolling:touch}
-.sheet-body h3,.sheet-body h4{font-family:var(--serif);color:var(--ink)}
+.sheet-body h3,.sheet-body h4{font-family:var(--serif);color:var(--testo)}
 .sheet-body h3{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:600;line-height:1.12;margin:10px 0 0}
 .sheet-body h4{font-size:1.22rem;font-weight:600;margin:38px 0 4px}
 /* le aree portano il titolo come h4: in testa al pannello vale da titolo grande */
 .sheet-body > h4:first-child{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.12;margin:10px 0 0}
 .sheet-body p{color:var(--taupe);font-weight:300;line-height:1.75;margin-top:14px;max-width:70ch}
-.sheet-body .sheet-lead{font-size:1.1rem;color:var(--ink)}
+.sheet-body .sheet-lead{font-size:1.1rem;color:var(--testo)}
 .sheet-body ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.sheet-body ul li{position:relative;padding-left:22px;color:var(--ink);font-weight:300}
+.sheet-body ul li{position:relative;padding-left:22px;color:var(--testo);font-weight:300}
 .sheet-body ul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;
   border-radius:50%;background:var(--brass)}
 .sheet-facts{display:flex;flex-wrap:wrap;gap:38px;margin:28px 0 0;padding:22px 0;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sheet-facts dt{font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;
   text-transform:uppercase;color:var(--taupe)}
-.sheet-facts dd{margin:6px 0 0;font-family:var(--serif);font-size:1.12rem;color:var(--ink)}
+.sheet-facts dd{margin:6px 0 0;font-family:var(--serif);font-size:1.12rem;color:var(--testo)}
 /* galleria: vuota non si vede */
 .sheet-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
 .sheet-gallery:empty{display:none}
@@ -971,7 +986,7 @@
 /* titoli delle sezioni chiare nello stesso grigio della filosofia */
 /* grigio solo per filosofia (via .big) e recensioni; gli altri titoli
    tornano al nero */
-#recensioni .head h2{color:var(--taupe)}
+#recensioni .head h2{color:var(--testo)}
 .studio-strip .ph::after{display:none}
 /* la foto della striscia stava in un riquadro 2.09:1 contro l'1.5 degli
    scatti: tagliava quasi un terzo dell'altezza e certe stanze non si
@@ -1090,7 +1105,7 @@ header.site.scrolled .menu .msec{display:block}
   .hero .solo-mob{display:inline-flex}
 }
 /* sottotitoli e tasti dentro i pannelli */
-.sheet-body h5{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink);
+.sheet-body h5{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--testo);
   margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line)}
 .sheet-body .sheet-cta{margin-top:26px;color:var(--ink);border-color:var(--line)}
 .sheet-body .sheet-cta:hover{background:var(--sage);border-color:var(--sage)}
@@ -1100,7 +1115,7 @@ header.site.scrolled .menu .msec{display:block}
 .sheet-body .casi-area > h4{margin-top:0}
 .sheet-body .caso{margin-top:28px;padding-top:28px;border-top:1px dashed var(--sand-2)}
 .sheet-body .casi-area > h4 + .caso{border-top:none;padding-top:4px}
-.sheet-body .caso-t{font-family:var(--serif);font-size:1.14rem;font-weight:600;color:var(--ink);margin-top:0}
+.sheet-body .caso-t{font-family:var(--serif);font-size:1.14rem;font-weight:600;color:var(--testo);margin-top:0}
 .sheet-body .caso .sheet-facts{margin-top:18px;padding:16px 0}
 /* ===== CAROSELLO FOTO DELLO STUDIO (dentro il pannello) ===== */
 .shots{display:grid;gap:14px;margin-top:20px}
@@ -1151,7 +1166,7 @@ header.site.scrolled .menu .msec{display:block}
 .sheet-body > p:first-of-type{margin-top:24px}
 .sheet-body ul.punti li,.sheet-body ul.voci li{font-size:1.05rem}
 /* domanda di servizio dentro il pannello (es. "Chi &egrave; l'ortodontista?") */
-.sheet-body .ask{font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--ink);
+.sheet-body .ask{font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--testo);
   margin:34px 0 0;padding-top:28px;border-top:1px solid var(--line)}
 .sheet-body .ask + p{margin-top:12px}
 /* elenchi con etichetta: righe a filetto, etichetta piccola in alto */

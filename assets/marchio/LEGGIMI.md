@@ -115,6 +115,19 @@ l'oro chiaro `#E7CF9C` sopra il blu. La colonna di destra serve solo quando il
 colore diventa testo su carta o sabbia — sopralinee, ruoli dell'équipe,
 etichette — e quando una scritta blu finisce sopra il champagne dei pulsanti.
 
+### Il testo corrente è nero, non blu
+
+Su fondo chiaro il testo è `#2B2620`, un nero caldo: il nero puro fa un buco
+sulla carta avorio. Vale per tutto quello che si legge — titoli, nomi,
+paragrafi, orari, schede.
+
+**Sul fondo chiaro il blu resta solo dove è link o marchio.** È una regola di
+leggibilità prima che di gusto: finché anche il testo era blu, in «dove siamo»
+l'indirizzo, gli orari e il link a Google Maps avevano tutti lo stesso colore
+e niente diceva cosa fosse cliccabile. Adesso il colore fa quel lavoro.
+
+Sui fondi blu non cambia nulla: lì il testo è bianco o avorio.
+
 I due valori di destra sono tarati su 4,5:1 contro il fondo più scuro in uso,
 la sabbia `#EBE2D2`. Non schiarirli: l'ottone `#B1904E` usato come testo su
 sabbia sta a 2,3:1, cioè metà del minimo.
